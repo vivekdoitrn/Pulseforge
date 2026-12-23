@@ -18,7 +18,13 @@ P = {"home": st.Page(home.render, title="Overview", icon="🏠", url_path="overv
      "nasa_results": st.Page(nasa_results.render, title="Tool-wear results", icon="🎯", url_path="nasa-results"),
      "about": st.Page(about.render, title="Method and limits", icon="📋", url_path="about")}
 C.PAGES.update(P)
-nav = st.navigation({"PulseForge": [P["home"]], "Simulation lab": [P["monitor"]], "AI4I 2020 · synthetic": [P["ai4i_models"], P["ai4i_failures"], P["ai4i_explain"], P["ai4i_robust"]],
-                     "NASA Milling · real lab data": [P["nasa_overview"], P["nasa_results"]], "About": [P["about"]]})
+groups = {"PulseForge": [P["home"]], "Simulation lab": [P["monitor"]], "AI4I 2020 · synthetic": [P["ai4i_models"], P["ai4i_failures"], P["ai4i_explain"], P["ai4i_robust"]],
+                     "NASA Milling · real lab data": [P["nasa_overview"], P["nasa_results"]], "About": [P["about"]]}
+nav = st.navigation(groups, position="hidden")
+with st.sidebar:
+    for section, pages in groups.items():
+        st.markdown(f"**{section}**")
+        for page in pages:
+            st.page_link(page, label=page.title, icon=page.icon)
 st.sidebar.caption("Offline research + simulator · No hardware connected")
 nav.run()

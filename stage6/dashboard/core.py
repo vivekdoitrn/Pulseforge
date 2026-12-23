@@ -1,6 +1,8 @@
 """Shared building blocks of the Stage 6 dashboard: theme, safe result loading, small UI components.
 Nothing here knows about a specific dataset; AI4I and NASA Milling each have their own data module and views."""
 from __future__ import annotations
+from base64 import b64encode
+from functools import lru_cache
 import os
 from pathlib import Path
 import numpy as np
@@ -30,7 +32,7 @@ pio.templates.default = "pf"
 
 CSS = f"""
 <style>
-.block-container {{padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1280px;}}
+.block-container {{padding-top: 6.5rem; padding-bottom: 3rem; max-width: 1280px;}}
 [data-testid="stSidebar"] {{border-right: 1px solid {BORDER};}}
 h1, h2, h3 {{letter-spacing: -0.01em;}}
 .pf-head {{border-left: 4px solid var(--acc); padding: 2px 0 2px 14px; margin-bottom: 1.1rem;}}
@@ -105,11 +107,19 @@ def page_header(title: str, subtitle: str, dataset: str):
     st.markdown(f'<div class="pf-head" style="--acc:{acc}"><span class="pf-tag" style="--acc:{acc}">{tag}</span>'
                 f'<span class="pf-pill">saved experimental results · not live monitoring</span><h1>{title}</h1><p>{subtitle}</p></div>', unsafe_allow_html=True)
 
-HERO_VIDEO, HERO_VIDEO_WEBM, HERO_POSTER = "/app/static/hero_loop.mp4", "/app/static/hero_loop.webm", "/app/static/hero_poster.jpg"
+@lru_cache(maxsize=3)
+def _media(name, mime):
+    """Bundle the small local hero assets in the Overview response."""
+    data = (Path(__file__).parent / "static" / name).read_bytes()
+    return f"data:{mime};base64," + b64encode(data).decode("ascii")
+
 
 def hero():
     """Overview-only cinematic hero: silent looping video (illustrative machining footage) over a dark overlay, with a pause control.
     Fallbacks: poster image as the container background if playback fails; video hidden when the viewer prefers reduced motion."""
+    HERO_VIDEO = _media("hero_loop.mp4", "video/mp4")
+    HERO_VIDEO_WEBM = _media("hero_loop.webm", "video/webm")
+    HERO_POSTER = _media("hero_poster.jpg", "image/jpeg")
     st.html(f"""
 <style>
 .pf-hero{{position:relative;overflow:hidden;border-radius:14px;border:1px solid {BORDER};min-height:340px;display:flex;align-items:flex-end;background:#0E1217;margin-bottom:1.1rem}}
@@ -138,7 +148,7 @@ def hero():
 """, unsafe_allow_javascript=True)
     st.html("""<script>
 (function(){var h=document.getElementById('pf-hero'),v=document.getElementById('pf-vid'),b=document.getElementById('pf-pause');if(!h||!v||!b)return;
-function setP(p){h.classList.toggle('paused',p);b.textContent=p?'Play motion':'Pause motion';b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Play background motion':'Pause background motion');try{if(p)v.pause();else v.play().catch(function(){setP(true)})}catch(e){}}
+v.muted=true;function setP(p){h.classList.toggle('paused',p);b.textContent=p?'Play motion':'Pause motion';b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Play background motion':'Pause background motion');try{if(p)v.pause();else v.play().catch(function(){setP(true)})}catch(e){}}
 var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');var stored=null;try{stored=sessionStorage.getItem('pf-paused')}catch(e){}
 var start=(mq&&mq.matches)||stored==='1';setP(start);
 b.onclick=function(){h.classList.add('manual');var p=!h.classList.contains('paused');try{sessionStorage.setItem('pf-paused',p?'1':'0')}catch(e){}setP(p)};
