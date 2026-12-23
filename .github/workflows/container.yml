@@ -21,7 +21,16 @@ jobs:
       - name: Check Streamlit startup
         run: |
           docker run -d --name demo -p 127.0.0.1:8501:8501 "$IMAGE:$GITHUB_SHA"
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8501/_stcore/health
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 3 http://127.0.0.1:8501/_stcore/health | grep -qx ok; then
+              echo "Streamlit is ready"
+              exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' demo)" != true ]; then break; fi
+            sleep 2
+          done
+          docker logs demo
+          exit 1
       - name: Publish image
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
