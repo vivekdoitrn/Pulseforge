@@ -1,0 +1,16 @@
+{
+ "manifest": "before_phase3",
+ "protected_files": 11740,
+ "changed_non_git": [],
+ "missing_non_git": [],
+ "changed_git": [
+  ".git/index",
+  ".git/info/exclude",
+  ".git/logs/HEAD",
+  ".git/logs/refs/heads/main",
+  ".git/refs/heads/main"
+ ],
+ "missing_git": [],
+ "n_new_files": 508,
+ "note": "historical manifest lists .git files; the local git checkpoint changes them; manifests themselves not edited"
+}

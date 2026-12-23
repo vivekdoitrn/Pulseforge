@@ -1,0 +1,7 @@
+item,value
+pooled worn share of the 146 evaluated runs (true chance level of PR-AUC),0.4794520547945205
+PR-AUC measured for the 'prevalence' baseline,0.39918700108089356
+ROC-AUC measured for the 'prevalence' baseline,0.3539473684210526
+mean PR-AUC of 1000 random score draws on the same labels (estimator bias is small and positive),0.4956072540011198
+"number of distinct scores the baseline produced (one per held-out case, not one overall)",15.0
+correlation: held-out case worn share vs training worn share used as its score,-0.7194582517589759

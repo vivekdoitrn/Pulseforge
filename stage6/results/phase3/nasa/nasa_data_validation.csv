@@ -1,0 +1,16 @@
+check,documented,found,ok,note
+runs,167,167,True,
+cases,16,16,True,
+channels,6,6,True,
+samples,9000,9000,True,
+EXCLUDED run case 12 run 1,9000 samples,15360 samples,,"signals have 15,360 samples per channel instead of the documented 9,000 (all other runs: 9,000); VB also not measured"
+structurally valid runs (kept),166,166,True,
+runs without VB in the whole file,21 (dataset description; unverified),21,,
+runs without VB among kept runs,,20,,
+kept runs with measured VB (usable for evaluation),,146,,
+NaN/inf values in kept signals,0,0,True,
+negative or non-finite VB values,0,0,True,
+"INFO: VB exactly 0.00 mm (first runs with a new tool; kept, labelled healthy; Readme does not say whether 0.00 is measured or nominal)",,9,,
+"INFO: VB > 1.0 mm (beyond the usual wear limit; kept, labelled worn)",,4,,
+runs with constant (zero-variance) channel,0,0,True,
+materials present,"1 (cast iron), 2 (steel)","1,2",,

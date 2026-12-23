@@ -1,0 +1,15 @@
+quantity,value
+DEV rows,7000.0
+TWF rows,33.0
+TWF rows with machine-failure label 1,33.0
+TWF rows that are TWF only (no HDF/PWF/OSF/RNF flag),30.0
+TWF rows also flagged HDF,0.0
+TWF rows also flagged PWF,1.0
+TWF rows also flagged OSF,2.0
+TWF rows also flagged RNF,1.0
+all failures (label 1),237.0
+TWF share of all failures,0.13924050632911392
+TWF base rate,0.004714285714285714
+TWF rows of Type L,19.0
+TWF rows of Type M,8.0
+TWF rows of Type H,6.0

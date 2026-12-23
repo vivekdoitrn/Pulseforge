@@ -1,0 +1,20 @@
+# Theme for the Stage 6 dashboard only. It is read when the dashboard is launched from this folder (python -m stage6.dashboard does that),
+# so the original dashboard (dashboard/pump_dashboard.py) keeps its own look.
+[theme]
+base = "dark"
+primaryColor = "#E0A526"
+backgroundColor = "#0E1217"
+secondaryBackgroundColor = "#151B23"
+textColor = "#E6EAF0"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+enableStaticServing = true
