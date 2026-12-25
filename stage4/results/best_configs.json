@@ -1,0 +1,77 @@
+{
+ "rf": {
+  "params": {
+   "n_estimators": 500,
+   "max_depth": 12,
+   "min_samples_split": 5,
+   "min_samples_leaf": 2,
+   "max_features": 4,
+   "class_weight": null,
+   "random_state": 42
+  },
+  "dev15_pr_auc_mean": 0.7934709438791098,
+  "dev15_pr_auc_std": 0.04685165999319628,
+  "baseline_dev15_pr_auc_mean": 0.7442976103617194,
+  "n_experiments_logged": 128,
+  "experiments_by_stage": {
+   "A": 86,
+   "B": 7,
+   "C": 35
+  }
+ },
+ "if": {
+  "params": {
+   "n_estimators": 200,
+   "max_samples": 6000,
+   "contamination": "auto",
+   "random_state": 42,
+   "max_features": 0.4,
+   "bootstrap": false
+  },
+  "dev15_pr_auc_mean": 0.2946371771066842,
+  "dev15_pr_auc_std": 0.06605277536032081,
+  "baseline_dev15_pr_auc_mean": 0.19425853732981457,
+  "n_experiments_logged": 80,
+  "experiments_by_stage": {
+   "A": 54,
+   "B": 6,
+   "C": 20
+  }
+ },
+ "eif": {
+  "params": {
+   "ntrees": 500,
+   "sample_size": 2048,
+   "ndim": 3,
+   "ntry": 1,
+   "coefs": "uniform",
+   "prob_pick_avg_gain": 1.0,
+   "prob_pick_pooled_gain": 0,
+   "random_seed": 42,
+   "scoring_metric": "depth"
+  },
+  "dev15_pr_auc_mean": 0.35964674830441545,
+  "dev15_pr_auc_std": 0.055605651508937266,
+  "baseline_dev15_pr_auc_mean": 0.23330629763497698,
+  "n_experiments_logged": 118,
+  "experiments_by_stage": {
+   "A": 81,
+   "B": 6,
+   "C": 31
+  }
+ },
+ "rrcf": {
+  "params": {
+   "num_trees": 200,
+   "tree_size": 1024,
+   "random_state": 42,
+   "measure": "disp",
+   "aggregation": "mean_log",
+   "scaler": "standard"
+  },
+  "note": "chosen from cached per-tree score matrices (phase3_rrcf_analyze); 15-fold PR-AUC filled in by phase3_rrcf_confirm",
+  "dev15_pr_auc_mean": 0.4404,
+  "dev15_pr_auc_std": 0.0555,
+  "baseline_dev15_pr_auc_mean": 0.2534
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "configs": {
+  "if": {
+   "n_estimators": 300,
+   "max_samples": "auto",
+   "contamination": "auto",
+   "max_features": 1.0,
+   "bootstrap": false,
+   "random_state": 42,
+   "scaler": "standard"
+  },
+  "eif": {
+   "ntrees": 300,
+   "sample_size": 32,
+   "ndim": 2,
+   "ntry": 1,
+   "coefs": "uniform",
+   "prob_pick_avg_gain": 0.0,
+   "prob_pick_pooled_gain": 0,
+   "scoring_metric": "depth",
+   "random_seed": 42,
+   "scaler": "standard"
+  },
+  "rrcf": {
+   "num_trees": 100,
+   "tree_size": 32,
+   "random_state": 42,
+   "measure": "disp",
+   "aggregation": "mean_log",
+   "scaler": "standard"
+  },
+  "rf": {
+   "n_estimators": 500,
+   "min_samples_leaf": 2,
+   "class_weight": "balanced",
+   "random_state": 42
+  }
+ },
+ "seed": 42,
+ "worn_mm": 0.3,
+ "sensitivity_mm": [
+  0.2,
+  0.4
+ ],
+ "healthy_mm": 0.15,
+ "n_features": 78,
+ "features_per_channel": [
+  "mean",
+  "std",
+  "rms",
+  "peak",
+  "ptp",
+  "skew",
+  "kurt",
+  "crest",
+  "centroid_hz",
+  "band0_10",
+  "band10_30",
+  "band30_60",
+  "band60_125"
+ ],
+ "channels": [
+  "smcAC",
+  "smcDC",
+  "vib_table",
+  "vib_spindle",
+  "AE_table",
+  "AE_spindle"
+ ],
+ "zip_sha256": "de9c8685cb0e07b4f39459dc282b49192a3ad660e9577ff99b68dc9994e35d27",
+ "versions": {
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1"
+ }
+}

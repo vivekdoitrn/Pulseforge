@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Never commit regenerated raw data, locked predictions or local credentials.
+.env*
+**/secrets.toml
+*.log
+stage4/cache/
+stage5/cache/
+stage6/data/nasa_milling/raw/
+mill.zip
+mill.mat
+outputs/*_results.csv
+outputs/rf_shap_values.csv
+stage3/baseline_outputs/*_results.csv
+stage3/baseline_outputs/rf_shap_values.csv
+
+stage6/cache/**/*.npz

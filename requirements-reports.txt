@@ -1,0 +1,7 @@
+# Only for rebuilding reports/figures and the hero video (not needed to run the dashboard or the pipeline).
+# Install after requirements.txt:  pip install -r requirements-reports.txt
+matplotlib==3.11.2
+python-docx==1.2.0
+pillow==13.0.0
+imbalanced-learn==0.14.2    # only the Stage 4 SMOTE test
+# Also needed: ffmpeg on the PATH (hero video) and LibreOffice (DOCX -> PDF).

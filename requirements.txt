@@ -1,5 +1,23 @@
-# Minimum to run the dashboard only (no model training): python -m stage6.dashboard
+# PulseForge dependencies. Install everything with:  pip install -r requirements.txt
+#
+# Pinned to the versions the Stage 2 results were produced and tested with
+# (Python 3.13, Linux). Other Python versions or Windows/macOS were NOT tested.
+# If pip cannot find one of these exact versions for your Python, install the same
+# package without the version and re-run "python run_pipeline.py --check".
 pandas==3.0.5
 numpy==2.5.3
-streamlit==1.68.0
-plotly==7.2.0
+scikit-learn==1.9.1
+joblib==1.6.0
+isotree==0.6.1.post10   # Extended Isolation Forest
+rrcf==0.4.4             # Robust Random Cut Forest
+setuptools<81           # rrcf 0.4.4 imports pkg_resources, which new Python venvs do not include
+shap==0.54.1            # explains the Random Forest
+streamlit==1.68.0       # dashboard
+plotly==7.2.0           # dashboard charts
+scipy==1.18.1           # Stage 4-6 experiments and the NASA/Stage 6 tests (scipy.io, scipy.stats)
+pytest==9.1.1           # only needed to run the tests in tests/
+
+# Optional extras live in separate files so this one stays small:
+#   requirements-dashboard.txt  minimum for the dashboard only
+#   requirements-reports.txt    rebuilding reports, figures and the hero video (matplotlib, python-docx, pillow, imbalanced-learn)
+#   requirements-ui-check.txt   optional browser checks (playwright)
